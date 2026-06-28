@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Window Manager
+   Glass application windows with drag bar, resize handles, animations
+   ========================================================================== */
+
+/* ---- Window base ---- */
+.app-window {
+  position: absolute;
+  min-width: 240px;
+  min-height: 160px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: windowOpen 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center;
+}
+
+@keyframes windowOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.app-window.closing {
+  animation: windowClose 0.2s ease forwards;
+}
+
+@keyframes windowClose {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ---- States ---- */
+.app-window.minimized {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8) translateY(40px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+
+.app-window.maximized {
+  border-radius: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: calc(100vh - var(--taskbar-height)) !important;
+  border: none;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.app-window.fullscreen {
+  border-radius: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border: none;
+  z-index: 99998 !important;
+}
+
+/* ---- Window header ---- */
+.app-window-header {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 40px;
+  flex-shrink: 0;
+  cursor: default;
+  position: relative;
+}
+
+.app-window.maximized .app-window-header {
+  padding: 0 10px;
+}
+
+/* Drag region */
+.app-window-header .win-drag {
+  position: absolute;
+  inset: 0;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+/* Title */
+.app-window-header .win-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 48px;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.app-window-header .win-title .win-title-icon {
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+/* ---- Window controls ---- */
+.app-window-header .win-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.app-window-header .win-controls .win-btn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: transparent;
+  transition: var(--transition);
+  position: relative;
+  padding: 0;
+}
+
+.app-window-header .win-controls .win-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.app-window-header .win-controls .win-btn:hover {
+  filter: brightness(1.2);
+}
+
+.app-window-header .win-controls .win-btn.close {
+  background: #ff5f57;
+}
+
+.app-window-header .win-controls .win-btn.close:hover {
+  background: #e5534b;
+}
+
+.app-window-header .win-controls .win-btn.minimize {
+  background: #febc2e;
+}
+
+.app-window-header .win-controls .win-btn.minimize:hover {
+  background: #e8a922;
+}
+
+.app-window-header .win-controls .win-btn.maximize {
+  background: #28c840;
+}
+
+.app-window-header .win-controls .win-btn.maximize:hover {
+  background: #1fb036;
+}
+
+/* Show icon on hover (macOS-style traffic light) */
+.app-window-header .win-controls .win-btn:hover {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Window content ---- */
+.app-window-content {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: var(--bg-primary);
+  border-radius: 0 0 13px 13px;
+}
+
+.app-window.maximized .app-window-content {
+  border-radius: 0;
+}
+
+.app-window-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.app-window-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-window-content::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+
+.app-window-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Window without header (e.g. terminal) */
+.app-window.no-header .app-window-header {
+  display: none;
+}
+
+.app-window.no-header .app-window-content {
+  border-radius: 13px;
+}
+
+/* ---- Resize handles ---- */
+.app-window .resize-handle {
+  position: absolute;
+  z-index: 10;
+}
+
+/* Corners */
+.app-window .resize-handle.nw,
+.app-window .resize-handle.ne,
+.app-window .resize-handle.sw,
+.app-window .resize-handle.se {
+  width: 12px;
+  height: 12px;
+}
+
+.app-window .resize-handle.nw { top: -3px; left: -3px; cursor: nwse-resize; }
+.app-window .resize-handle.ne { top: -3px; right: -3px; cursor: nesw-resize; }
+.app-window .resize-handle.sw { bottom: -3px; left: -3px; cursor: nesw-resize; }
+.app-window .resize-handle.se { bottom: -3px; right: -3px; cursor: nwse-resize; }
+
+/* Edges */
+.app-window .resize-handle.n { top: -3px; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.app-window .resize-handle.s { bottom: -3px; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.app-window .resize-handle.e { top: 12px; right: -3px; bottom: 12px; width: 6px; cursor: ew-resize; }
+.app-window .resize-handle.w { top: 12px; left: -3px; bottom: 12px; width: 6px; cursor: ew-resize; }
+
+/* ---- Window focus ring ---- */
+.app-window.focused {
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-glow) inset;
+  border-color: var(--accent-primary);
+}
+
+.app-window:not(.focused) {
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  opacity: 0.85;
+}
+
+.app-window:not(.focused) .app-window-header .win-title {
+  color: var(--text-secondary);
+}
+
+/* ---- Window snap indicators ---- */
+.app-window .snap-indicator {
+  position: absolute;
+  border: 2px solid var(--accent-primary);
+  border-radius: 12px;
+  background: var(--accent-glow);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.app-window .snap-indicator.active {
+  opacity: 1;
+}
+
+/* Snap left */
+.app-window .snap-indicator.left {
+  top: 0;
+  left: 0;
+  width: 50vw;
+  height: 100%;
+}
+
+/* Snap right */
+.app-window .snap-indicator.right {
+  top: 0;
+  right: 0;
+  width: 50vw;
+  height: 100%;
+}
+
+/* Snap top-left */
+.app-window .snap-indicator.top-left {
+  top: 0;
+  left: 0;
+  width: 50vw;
+  height: 50vh;
+}
+
+/* Snap top-right */
+.app-window .snap-indicator.top-right {
+  top: 0;
+  right: 0;
+  width: 50vw;
+  height: 50vh;
+}
+
+/* Snap bottom-left */
+.app-window .snap-indicator.bottom-left {
+  bottom: 0;
+  left: 0;
+  width: 50vw;
+  height: 50vh;
+}
+
+/* Snap bottom-right */
+.app-window .snap-indicator.bottom-right {
+  bottom: 0;
+  right: 0;
+  width: 50vw;
+  height: 50vh;
+}

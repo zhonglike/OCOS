@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' http://localhost:* https:;">
+<title>OCOS</title>
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/splash.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/taskbar.css">
+<link rel="stylesheet" href="css/window.css">
+<link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+<div id="app">
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">
+        <svg viewBox="0 0 120 120" class="ocos-logo-svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#6366f1"/>
+              <stop offset="50%" style="stop-color:#8b5cf6"/>
+              <stop offset="100%" style="stop-color:#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#logoGrad)" stroke-width="3" opacity="0.3"/>
+          <path d="M30 60 L50 40 L70 60 L50 80 Z" fill="url(#logoGrad)" opacity="0.9">
+            <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="60" cy="60" r="18" fill="none" stroke="url(#logoGrad)" stroke-width="2">
+            <animate attributeName="r" values="18;22;18" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+      <h1 class="splash-title">OCOS</h1>
+      <p class="splash-subtitle" data-i18n="splash.loading">Loading...</p>
+      <div class="splash-progress">
+        <div class="splash-progress-bar"></div>
+      </div>
+      <p class="splash-status" data-i18n="splash.preparing">Preparing your desktop...</p>
+    </div>
+  </div>
+
+  <div id="login-screen" style="display:none;">
+    <div class="login-backdrop"></div>
+    <div class="login-container">
+      <div class="login-left">
+        <div class="login-logo">
+          <svg viewBox="0 0 80 80" class="ocos-logo-svg">
+            <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+            <path d="M20 40 L33 27 L47 40 L33 53 Z" fill="rgba(255,255,255,0.9)"/>
+            <circle cx="40" cy="40" r="12" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h1 class="login-title">OCOS</h1>
+        <p class="login-tagline" data-i18n="app.tagline">Opencode Operating System</p>
+        <div class="login-time" id="login-time">--:--</div>
+        <div class="login-date" id="login-date">---</div>
+      </div>
+      <div class="login-right">
+        <div class="login-card">
+          <div class="login-avatar">
+            <svg viewBox="0 0 60 60">
+              <circle cx="30" cy="20" r="10" fill="rgba(255,255,255,0.8)"/>
+              <path d="M10 55 Q10 35 30 35 Q50 35 50 55" fill="rgba(255,255,255,0.6)"/>
+            </svg>
+          </div>
+          <h2 data-i18n="login.title">Welcome</h2>
+          <p class="login-subtitle-text" data-i18n="login.subtitle">Select your language to continue</p>
+          <div class="language-selector">
+            <button class="lang-btn active" data-lang="en">
+              <span class="lang-flag">🇬🇧</span>
+              <span class="lang-name">English</span>
+            </button>
+            <button class="lang-btn" data-lang="zh">
+              <span class="lang-flag">🇨🇳</span>
+              <span class="lang-name">中文</span>
+            </button>
+          </div>
+          <button class="login-enter-btn" data-i18n="login.enter">Enter Desktop</button>
+          <div class="login-actions-bottom">
+            <button class="login-action-btn shutdown-btn" data-i18n="login.shutdown">Shutdown</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="desktop" style="display:none;">
+    <div id="wallpaper-layer"></div>
+    <div id="desktop-icons"></div>
+    <div id="desktop-windows"></div>
+
+    <div id="context-menu" style="display:none;">
+      <div class="context-item" data-action="refresh" data-i18n="desktop.refresh">Refresh</div>
+      <div class="context-item" data-action="newFolder" data-i18n="desktop.newFolder">New Folder</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="wallpaper" data-i18n="desktop.wallpaper">Wallpaper Settings</div>
+      <div class="context-item" data-action="display" data-i18n="desktop.display">Display Settings</div>
+      <div class="context-item" data-action="widgets" data-i18n="desktop.widgets">Widgets</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="sortBy" data-i18n="desktop.sortBy">Sort By</div>
+      <div class="context-item" data-action="paste" data-i18n="desktop.paste">Paste</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="properties" data-i18n="desktop.properties">Properties</div>
+    </div>
+
+    <div id="taskbar">
+      <div id="taskbar-left">
+        <button id="start-btn" class="taskbar-btn" title="Start">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 12 L12 8 L16 12 L12 16 Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div id="taskbar-search" class="taskbar-search">
+          <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span data-i18n="taskbar.search">Search</span>
+        </div>
+        <div id="virtual-desktop-toolbar">
+          <button id="vd-prev" class="vd-btn" title="Previous Desktop">◀</button>
+          <div id="vd-indicators"></div>
+          <button id="vd-next" class="vd-btn" title="Next Desktop">▶</button>
+          <button id="vd-add" class="vd-btn" title="Add Desktop">+</button>
+        </div>
+      </div>
+      <div id="taskbar-center">
+        <div id="taskbar-apps"></div>
+      </div>
+      <div id="taskbar-right">
+        <div id="taskbar-tray">
+          <button id="tray-opencode" class="tray-icon" title="Opencode">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6 L12 2 L18 6 L18 12 L12 16 L6 12 Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <button id="tray-lang" class="tray-icon" title="Switch Language">EN</button>
+          <button id="tray-notifications" class="tray-icon" title="Notifications">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3C10.9 3 10 3.9 10 5V5.29C7.12 6.14 5 8.83 5 12V16L3 18V19H21V18L19 16V12C19 8.83 16.88 6.14 14 5.29V5C14 3.9 13.1 3 12 3Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div id="taskbar-clock" class="taskbar-clock">
+          <div id="clock-time">--:--</div>
+          <div id="clock-date">---</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-menu" style="display:none;">
+      <div class="start-header">
+        <div class="start-user">
+          <div class="start-avatar">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7" fill="rgba(255,255,255,0.8)"/><path d="M6 36 Q6 24 20 24 Q34 24 34 36" fill="rgba(255,255,255,0.6)"/></svg>
+          </div>
+          <span class="start-user-name">User</span>
+        </div>
+      </div>
+      <div class="start-apps">
+        <div class="start-app-item" data-app="fileManager"><div class="start-app-icon fm-icon"></div><span data-i18n="app.fileManager">File Manager</span></div>
+        <div class="start-app-item" data-app="browser"><div class="start-app-icon browser-icon"></div><span data-i18n="app.browser">Browser</span></div>
+        <div class="start-app-item" data-app="settings"><div class="start-app-icon settings-icon"></div><span data-i18n="app.settings">Settings</span></div>
+        <div class="start-app-item" data-app="terminal"><div class="start-app-icon terminal-icon"></div><span data-i18n="app.terminal">Terminal</span></div>
+        <div class="start-app-item" data-app="taskManager"><div class="start-app-icon taskmgr-icon"></div><span data-i18n="app.taskManager">Task Manager</span></div>
+        <div class="start-app-item" data-app="calculator"><div class="start-app-icon calc-icon"></div><span data-i18n="app.calculator">Calculator</span></div>
+        <div class="start-app-item" data-app="calendar"><div class="start-app-icon cal-icon"></div><span data-i18n="app.calendar">Calendar</span></div>
+        <div class="start-app-item" data-app="appStore"><div class="start-app-icon store-icon"></div><span data-i18n="app.appStore">App Store</span></div>
+        <div class="start-app-item" data-app="paint"><div class="start-app-icon paint-icon"></div><span data-i18n="app.paint">Paint</span></div>
+        <div class="start-app-item" data-app="opencode"><div class="start-app-icon opencode-icon"></div><span data-i18n="app.opencode">Opencode</span></div>
+      </div>
+      <div class="start-footer">
+        <button id="start-settings" class="start-footer-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span data-i18n="app.settings">Settings</span>
+        </button>
+        <button id="start-shutdown" class="start-footer-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3V12M18.36 6.64C21.88 10.16 21.88 15.84 18.36 19.36C14.84 22.88 9.16 22.88 5.64 19.36C2.12 15.84 2.12 10.16 5.64 6.64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span data-i18n="login.shutdown">Shutdown</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="notification-panel" style="display:none;"></div>
+    <div id="calendar-popup" style="display:none;"></div>
+
+    <div id="shutdown-overlay" style="display:none;">
+      <div class="shutdown-dialog">
+        <div class="shutdown-icon">
+          <svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 12V34M18 22C14 26 12 32 12 38C12 48 20 56 32 56C44 56 52 48 52 38C52 32 50 26 46 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 data-i18n="confirm.shutdown">Shut Down OCOS?</h3>
+        <p data-i18n="confirm.shutdownMsg">Are you sure you want to shut down?</p>
+        <div class="shutdown-buttons">
+          <button id="shutdown-cancel" class="shutdown-btn-secondary" data-i18n="confirm.cancel">Cancel</button>
+          <button id="shutdown-confirm" class="shutdown-btn-primary" data-i18n="confirm.ok">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="opencode-notification" style="display:none;">
+    <div class="opencode-notif-card">
+      <div class="opencode-notif-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6 L12 2 L18 6 L18 12 L12 16 L6 12 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="opencode-notif-content">
+        <h4 data-i18n="opencode.notFound">Opencode Not Found</h4>
+        <p data-i18n="opencode.installPrompt">Opencode CLI is not detected on your system.</p>
+      </div>
+      <div class="opencode-notif-actions">
+        <button id="opencode-later" data-i18n="opencode.installLater">Later</button>
+        <button id="opencode-guide" data-i18n="opencode.installGuide">Guide</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/languageManager.js"></script>
+<script src="js/soundManager.js"></script>
+<script src="js/themeManager.js"></script>
+<script src="js/virtualDesktop.js"></script>
+<script src="js/windowManager.js"></script>
+<script src="js/taskbar.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/apps/fileManager.js"></script>
+<script src="js/apps/browser.js"></script>
+<script src="js/apps/taskManager.js"></script>
+<script src="js/apps/settingsApp.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/calculator.js"></script>
+<script src="js/apps/calendarApp.js"></script>
+<script src="js/apps/appStore.js"></script>
+<script src="js/apps/paint.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
