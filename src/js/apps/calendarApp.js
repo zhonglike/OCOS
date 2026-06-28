@@ -4,7 +4,7 @@
   function launch() {
     const title = LANG.getString ? LANG.getString('app.' + appId) : (LANG['app.' + appId] || 'Calendar');
     const content = buildContent();
-    WindowManager.createWindow(appId, title, content, { width: 500, height: 550 });
+    WindowManager.focusOrCreate(appId, title, content, { width: 500, height: 550 });
   }
 
   function buildContent() {

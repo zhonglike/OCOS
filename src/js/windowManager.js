@@ -13,8 +13,18 @@ var WindowManager = {
     this._windowIds = [];
     this._zIndex = 100;
     this._nextId = 1;
-    this._cascadeX = 40;
-    this._cascadeY = 40;
+    this._cascadeX = 60;
+    this._cascadeY = 60;
+    this._cascadeStep = 40;
+  },
+
+  focusOrCreate: function (appId, title, contentHTML, options) {
+    var existing = this.getWindowsByApp(appId);
+    if (existing.length > 0) {
+      this.focusWindow(existing[0]);
+      return existing[0];
+    }
+    return this.createWindow(appId, title, contentHTML, options);
   },
 
   createWindow: function (appId, title, contentHTML, options) {
@@ -42,13 +52,13 @@ var WindowManager = {
       top = Math.max(20, screenH - height - maxTaskbarHeight - 20);
     }
 
-    this._cascadeX += 30;
-    this._cascadeY += 30;
-    if (this._cascadeX + this._defaultWidth > screenW - 40) {
-      this._cascadeX = 40;
+    this._cascadeX += this._cascadeStep;
+    this._cascadeY += this._cascadeStep;
+    if (this._cascadeX + width > screenW - 80) {
+      this._cascadeX = 60;
     }
-    if (this._cascadeY + this._defaultHeight > screenH - maxTaskbarHeight - 40) {
-      this._cascadeY = 40;
+    if (this._cascadeY + height > screenH - maxTaskbarHeight - 80) {
+      this._cascadeY = 60;
     }
 
     if (left < 10) left = 10;

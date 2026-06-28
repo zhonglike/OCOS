@@ -4,7 +4,7 @@
   function launch() {
     const title = LANG.getString ? LANG.getString('app.' + appId) : (LANG['app.' + appId] || 'Paint');
     const content = buildContent();
-    WindowManager.createWindow(appId, title, content, { width: 900, height: 600 });
+    WindowManager.focusOrCreate(appId, title, content, { width: 900, height: 600 });
   }
 
   function buildContent() {

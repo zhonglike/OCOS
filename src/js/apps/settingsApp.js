@@ -494,7 +494,7 @@
 
   function launch() {
     const content = buildContent();
-    WindowManager.createWindow(appId, LANG.getString('app.settings'), content, {
+    WindowManager.focusOrCreate(appId, LANG.getString('app.settings'), content, {
       width: 850, height: 600
     });
 

@@ -30,7 +30,7 @@ function translateElement(el) {
 
 async function setLanguage(lang) {
   try {
-    const response = await fetch('src/locales/' + lang + '.json');
+    const response = await fetch('locales/' + lang + '.json');
     if (!response.ok) throw new Error('Failed to load locale: ' + lang);
     const data = await response.json();
     Object.keys(data).forEach(function (key) { LANG[key] = data[key]; });

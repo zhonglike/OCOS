@@ -290,7 +290,7 @@
 
   function launch() {
     const content = buildContent();
-    WindowManager.createWindow(appId, LANG.getString('app.taskManager'), content, {
+    WindowManager.focusOrCreate(appId, LANG.getString('app.taskManager'), content, {
       width: 750, height: 550
     });
 
