@@ -49,6 +49,7 @@ async function setLanguage(lang) {
 const LANG = { getString: getString };
 setLanguage(_currentLang);
 
+LANG.setLanguage = setLanguage;
 window.LANG = LANG;
 window.setLanguage = setLanguage;
 window.getString = getString;

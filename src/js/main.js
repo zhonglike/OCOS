@@ -88,7 +88,12 @@
 
       const enterBtn = document.querySelector('.login-enter-btn');
       enterBtn.addEventListener('click', () => {
-        SoundManager.play('open');
+        if (window.SoundManager && typeof SoundManager.init === 'function') {
+          SoundManager.init();
+        }
+        if (window.SoundManager && typeof SoundManager.play === 'function') {
+          SoundManager.play('open');
+        }
         self.startDesktop();
       });
 
@@ -114,9 +119,6 @@
     },
 
     initDesktop() {
-      if (window.SoundManager && typeof SoundManager.init === 'function') {
-        SoundManager.init();
-      }
       if (window.WindowManager && typeof WindowManager.init === 'function') {
         WindowManager.init();
       }
@@ -129,6 +131,14 @@
       }
     }
   };
+
+  window.addEventListener('error', function (e) {
+    console.error('[OCOS]', e.message, e.filename, e.lineno);
+  });
+
+  window.addEventListener('unhandledrejection', function (e) {
+    console.error('[OCOS] Unhandled Promise:', e.reason);
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     const lang = localStorage.getItem('ocos_lang') || 'en';

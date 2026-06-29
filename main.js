@@ -19,23 +19,18 @@ function checkOpencode() {
   });
 }
 
-function launchOpencode(hidden) {
-  const cmd = process.platform === 'win32' ? 'opencode' : 'opencode';
-  if (hidden && process.platform === 'win32') {
-    const cp = require('child_process');
-    const winHide = cp.spawn('cmd', ['/c', 'start', '/b', 'opencode'], {
-      windowsHide: true,
-      detached: true,
-      stdio: 'ignore'
-    });
-    cp.unref();
-  } else {
-    const proc = spawn(cmd, [], {
+function launchOpencode() {
+  try {
+    const proc = spawn('opencode', [], {
       detached: true,
       stdio: 'ignore',
-      windowsHide: true
+      windowsHide: true,
+      shell: false
     });
     proc.unref();
+    proc.on('error', () => {});
+  } catch (e) {
+    console.error('Failed to launch opencode:', e.message);
   }
 }
 
