@@ -9,6 +9,7 @@ var Desktop = {
     this._setupContextMenu();
     this._setupShutdown();
     this._setupOpencodeNotification();
+    this._listenLanguageChanges();
 
     if (window.ocosAPI && window.ocosAPI.onEscapePressed) {
       var self = this;
@@ -21,16 +22,16 @@ var Desktop = {
   },
 
   _defaultApps: [
-    { id: 'fileManager', label: 'File Manager' },
-    { id: 'browser', label: 'Browser' },
-    { id: 'settings', label: 'Settings' },
-    { id: 'terminal', label: 'Terminal' },
-    { id: 'taskManager', label: 'Task Manager' },
-    { id: 'calculator', label: 'Calculator' },
-    { id: 'calendar', label: 'Calendar' },
-    { id: 'appStore', label: 'App Store' },
-    { id: 'paint', label: 'Paint' },
-    { id: 'opencode', label: 'Opencode' }
+    { id: 'fileManager' },
+    { id: 'browser' },
+    { id: 'settings' },
+    { id: 'terminal' },
+    { id: 'taskManager' },
+    { id: 'calculator' },
+    { id: 'calendar' },
+    { id: 'appStore' },
+    { id: 'paint' },
+    { id: 'opencode' }
   ],
 
   _createDefaultIcons: function () {
@@ -40,7 +41,7 @@ var Desktop = {
 
     var self = this;
     this._defaultApps.forEach(function (app) {
-      var icon = self._createIcon(app.id, app.label);
+      var icon = self._createIcon(app.id);
       container.appendChild(icon);
     });
   },
@@ -57,7 +58,12 @@ var Desktop = {
 
     var labelEl = document.createElement('span');
     labelEl.className = 'desktop-icon-label';
-    labelEl.textContent = label;
+    if (label) {
+      labelEl.textContent = label;
+    } else {
+      labelEl.setAttribute('data-i18n', 'app.' + appId);
+      labelEl.textContent = window.LANG && window.LANG.getString ? window.LANG.getString('app.' + appId) : (window.LANG && window.LANG['app.' + appId]) || appId;
+    }
     div.appendChild(labelEl);
 
     var self = this;
@@ -220,7 +226,7 @@ var Desktop = {
     var container = document.getElementById('desktop-icons');
     if (!container) return;
     var folderId = 'folder-' + Date.now();
-    var label = window.LANG && window.LANG['desktop.newFolder'] || 'New Folder';
+    var label = getString ? getString('desktop.newFolder') : (window.LANG && window.LANG['desktop.newFolder']) || 'New Folder';
     var icon = this._createIcon(folderId, label);
     container.appendChild(icon);
   },
@@ -316,6 +322,29 @@ var Desktop = {
         window.open('https://opencode.ai/install', '_blank');
         notif.style.display = 'none';
       });
+    }
+  },
+
+  _listenLanguageChanges: function () {
+    var self = this;
+    document.addEventListener('language-changed', function () {
+      self._reloadIconLabels();
+    });
+  },
+
+  _reloadIconLabels: function () {
+    var icons = document.querySelectorAll('#desktop-icons .desktop-icon');
+    for (var i = 0; i < icons.length; i++) {
+      var icon = icons[i];
+      var appId = icon.dataset.appId;
+      if (!appId) continue;
+      var labelEl = icon.querySelector('.desktop-icon-label');
+      if (!labelEl) continue;
+      var key = labelEl.getAttribute('data-i18n');
+      if (key) {
+        var val = window.LANG && window.LANG.getString ? window.LANG.getString(key) : (window.LANG && window.LANG[key]) || key;
+        labelEl.textContent = val;
+      }
     }
   },
 

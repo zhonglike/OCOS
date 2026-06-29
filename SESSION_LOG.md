@@ -22,20 +22,22 @@
 - **Global error handlers**: `window.onerror` + `unhandledrejection` in main.js
 - **SoundManager init order**: Called `SoundManager.init()` before `play('open')` on login click; removed duplicate `init()` in `initDesktop()`
 
-### Round 3 — User requested UI redesign (INCOMPLETE)
-User asked to:
-1. Fix start button (doesn't work)
-2. Move start button to bottom center
-3. Move taskbar to right side, vertical layout
-4. Fix compact spacing
-5. Search at top of sidebar
-6. Time at bottom of sidebar
-7. Apps in middle
-8. Add window preview on hover over app buttons
-
-Changes started but not completed:
-- Files read: index.html, taskbar.css, desktop.css, taskbar.js, desktop.js, window.css, global.css, main.js
-- No code changes yet
+### Round 4 — Localization fix + UI redesign + Explorer management + Logo animation
+- **Desktop icon labels**: Hardcoded English labels removed from `_defaultApps`; icons use `data-i18n` + `LANG.getString()` for ZH/EN switching
+- **Language reactivity**: `language-changed` listener re-translates desktop icon labels on switch
+- **Kill Explorer on start**: `main.js` uses `spawn('taskkill', ['/f', '/im', 'explorer.exe'])` after window ready-to-show
+- **Restore Explorer on shutdown**: `main.js` spawns `explorer.exe` before `app.quit()` and in `window-all-closed`
+- **Taskbar moved to right side**: vertical layout with search at top, running apps in middle, clock at bottom
+- **Start button floating at bottom center**: circular glass button, opens start menu centered above it
+- **Start menu redesigned**: wider (420px), increased grid gap (8px), more padding, search header with input field
+- **Window preview on hover**: hovering a taskbar app button shows a floating preview panel to the left
+- **HTML/CSS/JS rewritten**: fixed class/ID selector mismatch that broke the old start button; all selector names now match between HTML/CSS/JS
+- **Window manager**: maximized state uses `calc(100vw - var(--tb-width))` for right-side taskbar
+- **Notification/calendar repositioned**: shifted left to avoid overlap with right-side taskbar
+- **Splash logo animation**: replaces old diamond SVG with "OC" + sliding "pen"/"ode" text wordmark; "OC" fades in first, then "pen"/"ode" slide from left with staggered delays, underline bar grows after
+- **Login logo matching**: same opencode wordmark style on login screen (gradient "OC" + lighter "pen"/"ode")
+- **App icon updated**: cleaner diamond/open-style SVG mark in `src/assets/logo/icon.svg`
+- **AI icon prompts**: `src/assets/logo/AI_ICON_PROMPTS.md` with keywords + prompts for all 10 app icons
 
 ## Project Structure
 ```
@@ -88,5 +90,5 @@ E:\OCOS\
 - Tray icon in taskbar to manually launch
 
 ## Pending Tasks
-1. Complete UI redesign (sidebar right, start bottom center, window preview)
+1. Rebuild & verify: `npm run dist:win` to create new installer
 2. Any remaining JS runtime errors

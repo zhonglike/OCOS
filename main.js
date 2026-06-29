@@ -19,6 +19,27 @@ function checkOpencode() {
   });
 }
 
+function killExplorer() {
+  try {
+    const proc = spawn('taskkill', ['/f', '/im', 'explorer.exe'], {
+      stdio: 'ignore',
+      shell: false
+    });
+    proc.unref();
+  } catch (e) {
+    console.error('[OCOS] Failed to kill explorer:', e.message);
+  }
+}
+
+function launchExplorer() {
+  const proc = spawn('explorer.exe', [], {
+    detached: true,
+    stdio: 'ignore',
+    shell: false
+  });
+  proc.unref();
+}
+
 function launchOpencode() {
   try {
     const proc = spawn('opencode', [], {
@@ -65,6 +86,7 @@ function createWindow() {
 
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();
+    killExplorer();
   });
 
   mainWindow.on('closed', () => {
@@ -103,6 +125,7 @@ app.whenReady().then(async () => {
 
 app.on('window-all-closed', () => {
   globalShortcut.unregisterAll();
+  launchExplorer();
   if (process.platform !== 'darwin') {
     app.quit();
   }
@@ -133,7 +156,8 @@ ipcMain.on('window-close', () => {
 });
 
 ipcMain.on('quit-app', () => {
-  app.quit();
+  launchExplorer();
+  setTimeout(() => { app.quit(); }, 500);
 });
 
 ipcMain.on('launch-opencode', () => {
