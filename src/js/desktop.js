@@ -46,6 +46,19 @@ var Desktop = {
     });
   },
 
+  _iconMap: {
+    fileManager: 'File Manager.png',
+    browser: 'Browser.png',
+    settings: 'Settings.png',
+    terminal: 'Terminal.png',
+    taskManager: 'Task Manager.png',
+    calculator: 'Calculator.png',
+    calendar: 'Calendar.png',
+    appStore: 'App Store.png',
+    paint: 'Paint.png',
+    opencode: 'opencode-mark.png'
+  },
+
   _createIcon: function (appId, label) {
     var div = document.createElement('div');
     div.className = 'desktop-icon';
@@ -53,7 +66,8 @@ var Desktop = {
 
     var iconEl = document.createElement('div');
     iconEl.className = 'desktop-icon-icon';
-    iconEl.innerHTML = '<svg viewBox="0 0 48 48" width="48" height="48"><rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 20 L24 16 L32 20 L24 24 Z" fill="currentColor" opacity="0.6"/></svg>';
+    var iconFile = this._iconMap[appId] || 'icon.png';
+    iconEl.innerHTML = '<img src="assets/logo/' + encodeURI(iconFile) + '" alt="" draggable="false" style="width:48px;height:48px;border-radius:8px;object-fit:cover;">';
     div.appendChild(iconEl);
 
     var labelEl = document.createElement('span');

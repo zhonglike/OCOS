@@ -79,14 +79,13 @@
   justify-content: center;
 }
 
-#login-screen .login-logo-text .ll-oc {
+#login-screen .login-logo-text .ll-open {
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-#login-screen .login-logo-text .ll-pen,
-#login-screen .login-logo-text .ll-ode {
+#login-screen .login-logo-text .ll-code {
   background: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

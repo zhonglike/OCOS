@@ -2,7 +2,7 @@
 
 ![OCOS](src/assets/logo/icon.png)
 
-**OCOS** is a beautiful, full-screen pseudo-operating system built with Electron. It provides a complete desktop environment experience with a taskbar, window manager, virtual desktops, and a suite of built-in applications — all running inside a single window.
+✨ OCOS — open-source pseudo-OS built with Electron. 🖥️ Full-screen desktop experience with taskbar, window manager, virtual desktops. 📁 Apps: File Manager, Browser, Terminal, Calculator, Paint. 🚀 Splash animation, login screen, EN/ZH, multiple themes, Opencode CLI integration.
 
 > **Note:** OCOS is a simulation / pseudo-OS. It runs on top of your actual operating system and does not replace it.
 
