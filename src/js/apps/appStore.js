@@ -5,6 +5,10 @@
     const title = LANG.getString ? LANG.getString('app.' + appId) : (LANG['app.' + appId] || 'App Store');
     const content = buildContent();
     WindowManager.focusOrCreate(appId, title, content, { width: 850, height: 600 });
+    setTimeout(() => {
+      const storeContent = document.getElementById('store-content');
+      if (storeContent) init(storeContent.closest('.app-window-content') || storeContent.parentElement);
+    }, 50);
   }
 
   function buildContent() {

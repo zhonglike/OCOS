@@ -5,6 +5,10 @@
     const title = LANG.getString ? LANG.getString('app.' + appId) : (LANG['app.' + appId] || 'Terminal');
     const content = buildContent();
     WindowManager.createWindow(appId, title, content, { width: 800, height: 500 });
+    setTimeout(() => {
+      const termOutput = document.getElementById('term-output');
+      if (termOutput) init(termOutput.closest('.app-window-content') || termOutput.parentElement);
+    }, 50);
   }
 
   function buildContent() {

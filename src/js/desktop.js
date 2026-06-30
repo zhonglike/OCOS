@@ -56,7 +56,7 @@ var Desktop = {
     calendar: 'Calendar.png',
     appStore: 'App Store.png',
     paint: 'Paint.png',
-    opencode: 'opencode-mark.png'
+    opencode: 'icon.png'
   },
 
   _createIcon: function (appId, label) {

@@ -5,6 +5,10 @@
     const title = LANG.getString ? LANG.getString('app.' + appId) : (LANG['app.' + appId] || 'Calendar');
     const content = buildContent();
     WindowManager.focusOrCreate(appId, title, content, { width: 500, height: 550 });
+    setTimeout(() => {
+      const calHeader = document.getElementById('cal-header');
+      if (calHeader) init(calHeader.closest('.app-window-content') || calHeader.parentElement);
+    }, 50);
   }
 
   function buildContent() {

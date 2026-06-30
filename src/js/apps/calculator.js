@@ -8,6 +8,10 @@
       width: 320, height: 480,
       minWidth: 320, minHeight: 480
     });
+    setTimeout(() => {
+      const calcDisplay = document.getElementById('calc-display');
+      if (calcDisplay) init(calcDisplay.closest('.app-window-content') || calcDisplay.parentElement);
+    }, 50);
   }
 
   function buildContent() {

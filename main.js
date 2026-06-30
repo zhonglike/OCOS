@@ -1,5 +1,7 @@
 const { app, BrowserWindow, ipcMain, screen, globalShortcut } = require('electron');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
 const { exec, spawn } = require('child_process');
 
 let mainWindow;
@@ -171,4 +173,79 @@ ipcMain.handle('get-screen-size', () => {
 
 ipcMain.handle('get-platform', () => {
   return process.platform;
+});
+
+ipcMain.handle('get-drives', () => {
+  if (process.platform === 'win32') {
+    const drives = [];
+    for (let i = 65; i <= 90; i++) {
+      const letter = String.fromCharCode(i);
+      try {
+        const drivePath = letter + ':\\';
+        fs.accessSync(drivePath, fs.constants.R_OK);
+        drives.push(drivePath);
+      } catch (_) {}
+    }
+    return drives;
+  }
+  return ['/'];
+});
+
+ipcMain.handle('read-directory', async (event, dirPath) => {
+  try {
+    const entries = await fs.promises.readdir(dirPath, { withFileTypes: true });
+    const results = await Promise.all(entries.map(async (entry) => {
+      const fullPath = path.join(dirPath, entry.name);
+      let stat;
+      try {
+        stat = await fs.promises.stat(fullPath);
+      } catch (_) {
+        stat = { size: 0, mtime: new Date(), isDirectory: () => entry.isDirectory() };
+      }
+      return {
+        name: entry.name,
+        isDirectory: entry.isDirectory(),
+        size: stat.size,
+        mtime: stat.mtime.toISOString()
+      };
+    }));
+    results.sort((a, b) => {
+      if (a.isDirectory !== b.isDirectory) return a.isDirectory ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    return { success: true, entries: results };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('get-path-info', async (event, targetPath) => {
+  try {
+    const stat = await fs.promises.stat(targetPath);
+    return {
+      success: true,
+      info: {
+        isDirectory: stat.isDirectory(),
+        isFile: stat.isFile(),
+        size: stat.size,
+        mtime: stat.mtime.toISOString(),
+        birthtime: stat.birthtime.toISOString()
+      }
+    };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('file-exists', async (event, targetPath) => {
+  try {
+    await fs.promises.access(targetPath, fs.constants.F_OK);
+    return true;
+  } catch (_) {
+    return false;
+  }
+});
+
+ipcMain.handle('get-home-dir', () => {
+  return os.homedir();
 });

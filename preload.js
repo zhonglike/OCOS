@@ -16,5 +16,10 @@ contextBridge.exposeInMainWorld('ocosAPI', {
   quitApp: () => ipcRenderer.send('quit-app'),
   launchOpencode: () => ipcRenderer.send('launch-opencode'),
   getScreenSize: () => ipcRenderer.invoke('get-screen-size'),
-  getPlatform: () => ipcRenderer.invoke('get-platform')
+  getPlatform: () => ipcRenderer.invoke('get-platform'),
+  getDrives: () => ipcRenderer.invoke('get-drives'),
+  readDirectory: (dirPath) => ipcRenderer.invoke('read-directory', dirPath),
+  getPathInfo: (targetPath) => ipcRenderer.invoke('get-path-info', targetPath),
+  fileExists: (targetPath) => ipcRenderer.invoke('file-exists', targetPath),
+  getHomeDir: () => ipcRenderer.invoke('get-home-dir')
 });

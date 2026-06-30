@@ -218,13 +218,13 @@
   background: var(--bg-hover);
 }
 
-.tb-clock .clock-time {
+.tb-clock #clock-time {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
 }
 
-.tb-clock .clock-date {
+.tb-clock #clock-date {
   font-size: 10px;
   color: var(--text-tertiary);
 }

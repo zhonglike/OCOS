@@ -5,6 +5,10 @@
     const title = LANG.getString ? LANG.getString('app.' + appId) : (LANG['app.' + appId] || 'Paint');
     const content = buildContent();
     WindowManager.focusOrCreate(appId, title, content, { width: 900, height: 600 });
+    setTimeout(() => {
+      const toolbar = document.getElementById('paint-toolbar');
+      if (toolbar) init(toolbar.closest('.app-window-content') || toolbar.parentElement);
+    }, 50);
   }
 
   function buildContent() {
