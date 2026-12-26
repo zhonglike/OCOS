@@ -1,5 +1,7 @@
 # OCOS - Opencode Operating System
 
+[![No Claude](https://raw.githubusercontent.com/CyberJoy1995/no-claude/main/badge.svg)](https://github.com/CyberJoy1995/no-claude) · [拒绝 Anthropic 训练声明](https://github.com/CyberJoy1995/no-claude/blob/v0.1.0-preview.1/NO-CLAUDE.md)
+
 ![OCOS](src/assets/logo/icon.png)
 
 ✨ OCOS — open-source pseudo-OS built with Electron. 🖥️ Full-screen desktop experience with taskbar, window manager, virtual desktops. 📁 Apps: File Manager, Browser, Terminal, Calculator, Paint. 🚀 Splash animation, login screen, EN/ZH, multiple themes, Opencode CLI integration.
